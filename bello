@@ -1,0 +1,74 @@
+# Initialize the availability of the movies using a list
+movies = ["Movie A", "Movie B", "Movie C"]
+rented_status = [False, False, False]  # Corresponding status for each movie
+
+# Function to display the menu
+def display_menu():
+    print("\n--- Simple Movie Rental System ---")
+    print("1. View Available Movies")
+    print("2. Rent a Movie")
+    print("3. Return a Movie")
+    print("4. Exit")
+    print("----------------------------------")
+
+# Function to view available movies
+def view_available_movies():
+    print("\nAvailable Movies:")
+    available = False  # To check if at least one movie is available
+
+    for i in range(len(movies)):
+        if not rented_status[i]:
+            print(f"- {movies[i]}")
+            available = True
+    
+    if not available:
+        print("No movies available.")
+
+# Function to rent a movie
+def rent_movie():
+    movie_name = input("Enter the name of the movie you want to rent: ").strip()
+    
+    if movie_name in movies:
+        index = movies.index(movie_name)
+        if not rented_status[index]:
+            rented_status[index] = True
+            print(f"You have rented '{movie_name}'.")
+        else:
+            print(f"'{movie_name}' is already rented.")
+    else:
+        print("Movie not found.")
+
+# Function to return a movie
+def return_movie():
+    movie_name = input("Enter the name of the movie you want to return: ").strip()
+    
+    if movie_name in movies:
+        index = movies.index(movie_name)
+        if rented_status[index]:
+            rented_status[index] = False
+            print(f"You have returned '{movie_name}'.")
+        else:
+            print(f"'{movie_name}' was not rented.")
+    else:
+        print("Movie not found.")
+
+# Main loop to run the movie rental system
+while True:
+    display_menu()
+    
+    # Get user choice
+    choice = input("Enter your choice (1-4): ")
+    
+    # Handle each choice using the defined functions
+    if choice == '1':
+        view_available_movies()
+    elif choice == '2':
+        rent_movie()
+    elif choice == '3':
+        return_movie()
+    elif choice == '4':
+        print("Exiting the system. Have a great day!")
+        break
+    else:
+        print("Invalid choice. Please select a valid option.")
+
